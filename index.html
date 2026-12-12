@@ -1,203 +1,299 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TrendLab AI Video Editor</title>
+<title>TrendLab AI Studio</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:16px;background:#080e1d;color:white;font-family:Arial,sans-serif}
-main{max-width:850px;margin:auto}
+body{margin:0;background:#080e1d;color:white;font-family:Arial;padding:15px}
+main{max-width:900px;margin:auto}
 h1{color:#35e0c5}
 .card{background:#15213a;padding:16px;border-radius:14px;margin:15px 0}
 input,button,select{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #405174;background:#0b1428;color:white}
-button{background:#20c5ad;color:#061521;font-weight:bold;cursor:pointer}
-video{width:100%;background:black;border-radius:10px;margin-top:10px}
-label{display:block;margin-top:12px;color:#c8d5ee}
-.note{color:#b5c3dc;font-size:13px;line-height:1.7}
-a{color:#35e0c5}
+button{background:#20c5ad;color:#061521;font-weight:bold}
+video{width:100%;background:#000;border-radius:10px;margin-top:10px}
+.clip{background:#0b1428;padding:12px;margin:10px 0;border-radius:10px;border:1px solid #405174}
+.clip button{width:auto;padding:9px 13px}
+.small{color:#b5c3dc;font-size:13px}
 </style>
 </head>
 <body>
 <main>
-<h1>🎬 TrendLab AI</h1>
-<p>Your Online Video Editor</p>
+<h1>🎬 TrendLab AI Studio</h1>
+<p>Professional Video Editing & AI Clips</p>
 
 <section class="card">
-<h2>1. Upload Video</h2>
-<input type="file" id="file" accept="video/*">
-<video id="video" controls playsinline></video>
-<p id="duration" class="note">No video uploaded yet.</p>
-
-<label>Start Time (seconds)</label>
-<input id="start" type="number" min="0" value="0">
-
-<label>End Time (seconds)</label>
-<input id="end" type="number" min="1" value="10">
+<h2>1. Upload Videos</h2>
+<input type="file" id="files" accept="video/*" multiple>
+<p class="small">Select up to 10 video files.</p>
+<div id="videoList"></div>
 </section>
 
 <section class="card">
-<h2>2. Add Text</h2>
-<input id="caption" placeholder="Enter your video text">
+<h2>2. Video Preview</h2>
+<video id="preview" controls playsinline></video>
+<p id="videoInfo" class="small">Select a video to preview.</p>
 </section>
 
 <section class="card">
-<h2>3. Add Music</h2>
-<input type="file" id="music" accept="audio/*">
-<label>Music Volume</label>
-<input id="volume" type="range" min="0" max="1" step="0.1" value="0.5">
-</section>
-
-<section class="card">
-<h2>4. Change Speed</h2>
-<select id="speed">
-<option value="0.5">0.5x Slow Motion</option>
-<option value="1" selected>1x Normal Speed</option>
-<option value="1.5">1.5x Fast</option>
-<option value="2">2x Faster</option>
+<h2>3. Timeline & Clips</h2>
+<label>Clip Duration</label>
+<select id="clipLength">
+<option value="15">15 Seconds</option>
+<option value="30" selected>30 Seconds</option>
+<option value="60">60 Seconds</option>
+<option value="90">90 Seconds</option>
 </select>
-
-<h2>5. Select Filter</h2>
-<select id="filter">
-<option value="none">Original</option>
-<option value="grayscale(1)">Black & White</option>
-<option value="sepia(1)">Vintage</option>
-<option value="contrast(1.4)">High Contrast</option>
-<option value="brightness(1.3)">Bright</option>
-<option value="saturate(1.8)">Color Boost</option>
-</select>
+<button id="makeClips">Generate Short Clips</button>
+<p class="small">This creates consecutive short segments from your uploaded videos.</p>
+<div id="clips"></div>
 </section>
 
 <section class="card">
-<h2>6. Export Video</h2>
-<button id="export">Export Video</button>
-<p id="status" class="note">Upload a video to get started.</p>
-<a id="download"></a>
+<h2>4. Export Settings</h2>
+<label>Video Format</label>
+<select id="format">
+<option value="webm">WebM (Browser Supported)</option>
+</select>
+<p class="small">Export support depends on your browser and device.</p>
 </section>
+
+<section class="card">
+<h2>5. Creator Assistant</h2>
+<input id="topic" placeholder="Enter your video topic">
+<button id="ideas">Generate Video Ideas</button>
+<p id="ideaResult"></p>
+</section>
+
+<p id="status" class="small">Ready to edit.</p>
 </main>
 
 <script>
 const $=id=>document.getElementById(id);
-const video=$('video');
-let videoURL='',musicURL='';
+let videos=[];
+let clips=[];
+let currentURL='';
 
-$('file').onchange=()=>{
- const f=$('file').files[0];
- if(!f)return;
- if(videoURL)URL.revokeObjectURL(videoURL);
- videoURL=URL.createObjectURL(f);
- video.src=videoURL;
- video.onloadedmetadata=()=>{
-  $('end').value=Math.floor(video.duration);
-  $('duration').textContent='Video Duration: '+video.duration.toFixed(1)+' seconds';
-  $('status').textContent='Video uploaded successfully.';
- };
-};
-
-$('music').onchange=()=>{
- const f=$('music').files[0];
- if(!f)return;
- if(musicURL)URL.revokeObjectURL(musicURL);
- musicURL=URL.createObjectURL(f);
-};
-
-$('export').onclick=async()=>{
- if(!videoURL){$('status').textContent='Please upload a video first.';return;}
- if(!window.MediaRecorder){$('status').textContent='Your browser does not support video export.';return;}
-
- const start=Math.max(0,Number($('start').value)||0);
- const end=Number($('end').value)||0;
- if(end<=start||end>video.duration){
-  $('status').textContent='Please enter valid start and end times.';return;
+$('files').onchange=()=>{
+ const selected=Array.from($('files').files);
+ if(selected.length>10){
+  $('status').textContent='Please select a maximum of 10 videos.';
+  return;
  }
+ videos.forEach(v=>URL.revokeObjectURL(v.url));
+ videos=selected.map((file,index)=>({
+  file,url:URL.createObjectURL(file),name:file.name,index
+ }));
+ clips=[];
+ renderVideos();
+ renderClips();
+ $('status').textContent=videos.length+' video(s) uploaded.';
+};
+
+function renderVideos(){
+ $('videoList').innerHTML='';
+ videos.forEach((v,i)=>{
+  const div=document.createElement('div');
+  div.className='clip';
+  const title=document.createElement('b');
+  title.textContent=(i+1)+'. '+v.name;
+  const btn=document.createElement('button');
+  btn.textContent='Preview';
+  btn.onclick=()=>previewVideo(i);
+  const remove=document.createElement('button');
+  remove.textContent='Remove';
+  remove.onclick=()=>{
+   URL.revokeObjectURL(v.url);
+   videos.splice(i,1);
+   videos.forEach((v,n)=>v.index=n);
+   clips=[];
+   renderVideos();
+   renderClips();
+  };
+  div.append(title,document.createElement('br'),btn,remove);
+  $('videoList').appendChild(div);
+ });
+}
+
+function previewVideo(i){
+ const v=videos[i];
+ $('preview').src=v.url;
+ $('preview').load();
+ $('videoInfo').textContent=v.name;
+}
+
+$('makeClips').onclick=async()=>{
+ if(!videos.length){
+  $('status').textContent='Upload videos first.';
+  return;
+ }
+ clips=[];
+ const seconds=Number($('clipLength').value);
+ $('status').textContent='Reading video durations...';
+
+ for(let i=0;i<videos.length;i++){
+  const duration=await getDuration(videos[i].url);
+  let start=0;
+  while(start<duration){
+   const end=Math.min(start+seconds,duration);
+   clips.push({
+    id:clips.length,
+    videoIndex:i,
+    start,end,
+    name:'Clip '+(clips.length+1)
+   });
+   start=end;
+  }
+ }
+ renderClips();
+ $('status').textContent=clips.length+' short clips created.';
+};
+
+function getDuration(url){
+ return new Promise(resolve=>{
+  const v=document.createElement('video');
+  v.preload='metadata';
+  v.onloadedmetadata=()=>{
+   resolve(v.duration);
+   v.remove();
+  };
+  v.onerror=()=>resolve(0);
+  v.src=url;
+ });
+}
+
+function renderClips(){
+ $('clips').innerHTML='';
+ clips.forEach((clip,i)=>{
+  const div=document.createElement('div');
+  div.className='clip';
+  const title=document.createElement('b');
+  title.textContent=clip.name;
+  const details=document.createElement('p');
+  details.className='small';
+  details.textContent=
+   videos[clip.videoIndex].name+' | '+
+   clip.start.toFixed(1)+'s - '+clip.end.toFixed(1)+'s';
+  const play=document.createElement('button');
+  play.textContent='Preview Clip';
+  play.onclick=()=>playClip(i);
+  const download=document.createElement('button');
+  download.textContent='Export Clip';
+  download.onclick=()=>exportClip(i);
+  const up=document.createElement('button');
+  up.textContent='Move Up';
+  up.onclick=()=>{
+   if(i>0){
+    [clips[i-1],clips[i]]=[clips[i],clips[i-1]];
+    renderClips();
+   }
+  };
+  const del=document.createElement('button');
+  del.textContent='Delete';
+  del.onclick=()=>{
+   clips.splice(i,1);
+   renderClips();
+  };
+  div.append(title,details,play,download,up,del);
+  $('clips').appendChild(div);
+ });
+}
+
+function playClip(i){
+ const c=clips[i];
+ const v=videos[c.videoIndex];
+ $('preview').src=v.url;
+ $('preview').onloadedmetadata=()=>{
+  $('preview').currentTime=c.start;
+  $('preview').play();
+ };
+ $('videoInfo').textContent=
+  c.name+' | '+c.start.toFixed(1)+'s - '+c.end.toFixed(1)+'s';
+}
+
+async function exportClip(i){
+ const c=clips[i];
+ const file=videos[c.videoIndex];
+ const v=document.createElement('video');
+ v.src=file.url;
+ v.muted=false;
+ v.playsInline=true;
+ v.preload='auto';
+
+ $('status').textContent='Preparing '+c.name+'...';
+
+ await new Promise((resolve,reject)=>{
+  v.onloadedmetadata=resolve;
+  v.onerror=reject;
+ });
 
  const canvas=document.createElement('canvas');
- canvas.width=video.videoWidth||640;
- canvas.height=video.videoHeight||360;
+ canvas.width=v.videoWidth||640;
+ canvas.height=v.videoHeight||360;
  const ctx=canvas.getContext('2d');
- const canvasStream=canvas.captureStream(30);
- let audioContext=null,musicAudio=null,audioDestination=null;
+ const stream=canvas.captureStream(25);
 
  try{
-  audioContext=new AudioContext();
-  audioDestination=audioContext.createMediaStreamDestination();
-  const originalStream=video.captureStream();
-  originalStream.getAudioTracks().forEach(t=>audioDestination.stream.addTrack(t));
-
-  if(musicURL){
-   musicAudio=new Audio(musicURL);
-   musicAudio.loop=true;
-   const source=audioContext.createMediaElementSource(musicAudio);
-   const gain=audioContext.createGain();
-   gain.gain.value=Number($('volume').value);
-   source.connect(gain);
-   gain.connect(audioDestination);
+  if(v.captureStream){
+   const audioStream=v.captureStream();
+   audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));
   }
  }catch(e){}
 
- const tracks=[...canvasStream.getVideoTracks()];
- if(audioDestination)tracks.push(...audioDestination.stream.getAudioTracks());
- const combined=new MediaStream(tracks);
-
  let recorder;
- try{recorder=new MediaRecorder(combined,{mimeType:'video/webm'});}
- catch(e){recorder=new MediaRecorder(combined);}
+ try{
+  recorder=new MediaRecorder(stream,{mimeType:'video/webm'});
+ }catch(e){
+  recorder=new MediaRecorder(stream);
+ }
 
  const chunks=[];
- recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+ recorder.ondataavailable=e=>{
+  if(e.data.size)chunks.push(e.data);
+ };
 
  recorder.onstop=()=>{
-  const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});
+  const blob=new Blob(chunks,{type:'video/webm'});
   const url=URL.createObjectURL(blob);
-  $('download').href=url;
-  $('download').download='trendlab-video.webm';
-  $('download').textContent='Download Edited Video';
-  $('status').textContent='Video export completed!';
-  if(musicAudio)musicAudio.pause();
-  if(audioContext)audioContext.close();
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=c.name.replaceAll(' ','-')+'.webm';
+  a.textContent='Download '+c.name;
+  a.style.display='block';
+  a.style.color='#35e0c5';
+  a.style.margin='12px 0';
+  $('clips').appendChild(a);
+  $('status').textContent=c.name+' exported.';
+  stream.getTracks().forEach(t=>t.stop());
  };
 
- const draw=()=>{
-  ctx.filter=$('filter').value;
-  ctx.drawImage(video,0,0,canvas.width,canvas.height);
-  ctx.filter='none';
-  const caption=$('caption').value.trim();
-  if(caption){
-   ctx.font='bold 36px Arial';
-   ctx.textAlign='center';
-   ctx.lineWidth=4;
-   ctx.strokeStyle='black';
-   ctx.fillStyle='white';
-   ctx.strokeText(caption,canvas.width/2,canvas.height-35);
-   ctx.fillText(caption,canvas.width/2,canvas.height-35);
-  }
- };
-
- video.pause();
- video.currentTime=start;
- await new Promise(resolve=>video.onseeked=resolve);
- video.playbackRate=Number($('speed').value);
+ v.currentTime=c.start;
+ await new Promise(resolve=>v.onseeked=resolve);
 
  recorder.start();
- draw();
- if(musicAudio)musicAudio.play().catch(()=>{});
+ await v.play();
 
- $('status').textContent='Exporting video. Please wait...';
-
- let timer=setInterval(()=>{
-  draw();
-  if(video.currentTime>=end){
-   clearInterval(timer);
-   video.pause();
+ function draw(){
+  ctx.drawImage(v,0,0,canvas.width,canvas.height);
+  if(v.currentTime>=c.end){
+   v.pause();
    if(recorder.state==='recording')recorder.stop();
-   canvasStream.getTracks().forEach(t=>t.stop());
+   return;
   }
- },33);
+  if(recorder.state==='recording')requestAnimationFrame(draw);
+ }
+ draw();
+ $('status').textContent='Exporting '+c.name+'...';
+}
 
- video.play().catch(()=>{
-  clearInterval(timer);
-  if(recorder.state==='recording')recorder.stop();
- });
+$('ideas').onclick=()=>{
+ const topic=$('topic').value.trim();
+ $('ideaResult').textContent=topic?
+ 'Create a strong opening hook, share three useful points about '+topic+
+ ', and finish with a clear call to action.':
+ 'Enter a topic first.';
 };
 </script>
 </body>
