@@ -1,67 +1,65 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TrendLab AI Editor</title>
+<title>TrendLab AI Video Editor</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:15px;background:#080e1d;color:white;font-family:Arial}
+body{margin:0;padding:16px;background:#080e1d;color:white;font-family:Arial,sans-serif}
 main{max-width:850px;margin:auto}
 h1{color:#35e0c5}
 .card{background:#15213a;padding:16px;border-radius:14px;margin:15px 0}
 input,button,select{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #405174;background:#0b1428;color:white}
-button{background:#20c5ad;color:#061521;font-weight:bold}
+button{background:#20c5ad;color:#061521;font-weight:bold;cursor:pointer}
 video{width:100%;background:black;border-radius:10px;margin-top:10px}
 label{display:block;margin-top:12px;color:#c8d5ee}
-.timeline{height:12px;background:#33415d;border-radius:10px;margin:12px 0}
 .note{color:#b5c3dc;font-size:13px;line-height:1.7}
+a{color:#35e0c5}
 </style>
 </head>
 <body>
 <main>
-<h1>🎬 TrendLab AI Editor</h1>
-<p>آپ کا اپنا ویڈیو ایڈیٹر</p>
+<h1>🎬 TrendLab AI</h1>
+<p>Your Online Video Editor</p>
 
 <section class="card">
-<h2>1۔ ویڈیو اپلوڈ کریں</h2>
+<h2>1. Upload Video</h2>
 <input type="file" id="file" accept="video/*">
 <video id="video" controls playsinline></video>
-<div class="timeline"></div>
-<p id="duration" class="note">ویڈیو کا انتظار ہے</p>
+<p id="duration" class="note">No video uploaded yet.</p>
 
-<label>ویڈیو شروع ہونے کا وقت</label>
+<label>Start Time (seconds)</label>
 <input id="start" type="number" min="0" value="0">
 
-<label>ویڈیو ختم ہونے کا وقت</label>
+<label>End Time (seconds)</label>
 <input id="end" type="number" min="1" value="10">
 </section>
 
 <section class="card">
-<h2>2۔ ٹیکسٹ شامل کریں</h2>
-<input id="caption" placeholder="ویڈیو پر اپنا ٹیکسٹ لکھیں">
+<h2>2. Add Text</h2>
+<input id="caption" placeholder="Enter your video text">
 </section>
 
 <section class="card">
-<h2>3۔ میوزک شامل کریں</h2>
+<h2>3. Add Music</h2>
 <input type="file" id="music" accept="audio/*">
-<p class="note">اپنی پسند کا آڈیو فائل منتخب کریں۔</p>
-<label>میوزک کی آواز</label>
+<label>Music Volume</label>
 <input id="volume" type="range" min="0" max="1" step="0.1" value="0.5">
 </section>
 
 <section class="card">
-<h2>4۔ رفتار تبدیل کریں</h2>
+<h2>4. Change Speed</h2>
 <select id="speed">
-<option value="0.5">آدھی رفتار (Slow Motion)</option>
-<option value="1" selected>عام رفتار</option>
-<option value="1.5">ڈیڑھ گنا تیز</option>
-<option value="2">دو گنا تیز</option>
+<option value="0.5">0.5x Slow Motion</option>
+<option value="1" selected>1x Normal Speed</option>
+<option value="1.5">1.5x Fast</option>
+<option value="2">2x Faster</option>
 </select>
 
-<h2>5۔ فلٹر منتخب کریں</h2>
+<h2>5. Select Filter</h2>
 <select id="filter">
-<option value="none">اصل ویڈیو</option>
+<option value="none">Original</option>
 <option value="grayscale(1)">Black & White</option>
 <option value="sepia(1)">Vintage</option>
 <option value="contrast(1.4)">High Contrast</option>
@@ -71,9 +69,9 @@ label{display:block;margin-top:12px;color:#c8d5ee}
 </section>
 
 <section class="card">
-<h2>6۔ ویڈیو تیار کریں</h2>
-<button id="export">ویڈیو ایکسپورٹ کریں</button>
-<p id="status" class="note">پہلے ویڈیو اپلوڈ کریں۔</p>
+<h2>6. Export Video</h2>
+<button id="export">Export Video</button>
+<p id="status" class="note">Upload a video to get started.</p>
 <a id="download"></a>
 </section>
 </main>
@@ -91,8 +89,8 @@ $('file').onchange=()=>{
  video.src=videoURL;
  video.onloadedmetadata=()=>{
   $('end').value=Math.floor(video.duration);
-  $('duration').textContent='ویڈیو کی لمبائی: '+video.duration.toFixed(1)+' سیکنڈ';
-  $('status').textContent='ویڈیو اپلوڈ ہوگئی۔';
+  $('duration').textContent='Video Duration: '+video.duration.toFixed(1)+' seconds';
+  $('status').textContent='Video uploaded successfully.';
  };
 };
 
@@ -104,13 +102,13 @@ $('music').onchange=()=>{
 };
 
 $('export').onclick=async()=>{
- if(!videoURL){$('status').textContent='پہلے ویڈیو اپلوڈ کریں۔';return;}
- if(!window.MediaRecorder){$('status').textContent='آپ کا براؤزر ایکسپورٹ سپورٹ نہیں کرتا۔';return;}
+ if(!videoURL){$('status').textContent='Please upload a video first.';return;}
+ if(!window.MediaRecorder){$('status').textContent='Your browser does not support video export.';return;}
 
  const start=Math.max(0,Number($('start').value)||0);
  const end=Number($('end').value)||0;
  if(end<=start||end>video.duration){
-  $('status').textContent='شروع اور ختم ہونے کا وقت درست کریں۔';return;
+  $('status').textContent='Please enter valid start and end times.';return;
  }
 
  const canvas=document.createElement('canvas');
@@ -118,40 +116,33 @@ $('export').onclick=async()=>{
  canvas.height=video.videoHeight||360;
  const ctx=canvas.getContext('2d');
  const canvasStream=canvas.captureStream(30);
- let audioContext=null, musicAudio=null, musicSource=null;
- let audioDestination=null;
+ let audioContext=null,musicAudio=null,audioDestination=null;
 
  try{
   audioContext=new AudioContext();
   audioDestination=audioContext.createMediaStreamDestination();
-
   const originalStream=video.captureStream();
-  const originalAudio=originalStream.getAudioTracks();
-  originalAudio.forEach(t=>audioDestination.stream.addTrack(t));
+  originalStream.getAudioTracks().forEach(t=>audioDestination.stream.addTrack(t));
 
   if(musicURL){
    musicAudio=new Audio(musicURL);
    musicAudio.loop=true;
-   musicAudio.volume=Number($('volume').value);
-   musicSource=audioContext.createMediaElementSource(musicAudio);
+   const source=audioContext.createMediaElementSource(musicAudio);
    const gain=audioContext.createGain();
    gain.gain.value=Number($('volume').value);
-   musicSource.connect(gain);
+   source.connect(gain);
    gain.connect(audioDestination);
   }
  }catch(e){}
 
  const tracks=[...canvasStream.getVideoTracks()];
- if(audioDestination){
-  tracks.push(...audioDestination.stream.getAudioTracks());
- }
+ if(audioDestination)tracks.push(...audioDestination.stream.getAudioTracks());
  const combined=new MediaStream(tracks);
+
  let recorder;
- try{
-  recorder=new MediaRecorder(combined,{mimeType:'video/webm'});
- }catch(e){
-  recorder=new MediaRecorder(combined);
- }
+ try{recorder=new MediaRecorder(combined,{mimeType:'video/webm'});}
+ catch(e){recorder=new MediaRecorder(combined);}
+
  const chunks=[];
  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
 
@@ -160,8 +151,8 @@ $('export').onclick=async()=>{
   const url=URL.createObjectURL(blob);
   $('download').href=url;
   $('download').download='trendlab-video.webm';
-  $('download').textContent='⬇ تیار ویڈیو ڈاؤن لوڈ کریں';
-  $('status').textContent='ویڈیو تیار ہوگئی!';
+  $('download').textContent='Download Edited Video';
+  $('status').textContent='Video export completed!';
   if(musicAudio)musicAudio.pause();
   if(audioContext)audioContext.close();
  };
@@ -174,7 +165,6 @@ $('export').onclick=async()=>{
   if(caption){
    ctx.font='bold 36px Arial';
    ctx.textAlign='center';
-   ctx.direction='rtl';
    ctx.lineWidth=4;
    ctx.strokeStyle='black';
    ctx.fillStyle='white';
@@ -186,32 +176,24 @@ $('export').onclick=async()=>{
  video.pause();
  video.currentTime=start;
  await new Promise(resolve=>video.onseeked=resolve);
-
  video.playbackRate=Number($('speed').value);
+
  recorder.start();
  draw();
+ if(musicAudio)musicAudio.play().catch(()=>{});
 
- if(musicAudio){
-  musicAudio.currentTime=0;
-  musicAudio.play().catch(()=>{});
- }
-
- $('status').textContent='ویڈیو بن رہی ہے، انتظار کریں...';
+ $('status').textContent='Exporting video. Please wait...';
 
  let timer=setInterval(()=>{
   draw();
   if(video.currentTime>=end){
    clearInterval(timer);
    video.pause();
-   recorder.stop();
+   if(recorder.state==='recording')recorder.stop();
    canvasStream.getTracks().forEach(t=>t.stop());
   }
  },33);
 
- video.onended=()=>{
-  clearInterval(timer);
-  if(recorder.state==='recording')recorder.stop();
- };
  video.play().catch(()=>{
   clearInterval(timer);
   if(recorder.state==='recording')recorder.stop();
