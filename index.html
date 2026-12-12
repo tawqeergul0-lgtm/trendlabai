@@ -1,137 +1,221 @@
-
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TrendLab AI Video Editor</title>
+<title>TrendLab AI Editor</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#f4f6ff;font-family:Arial,sans-serif;padding:18px}
+body{margin:0;padding:15px;background:#080e1d;color:white;font-family:Arial}
 main{max-width:850px;margin:auto}
-header{padding:18px 0;border-bottom:1px solid #29334e}
-h1{color:#39ddc5}
-.card{background:#151f36;border:1px solid #2c3b5c;border-radius:15px;padding:18px;margin:18px 0}
-input,button{width:100%;padding:13px;margin:8px 0;border-radius:9px;border:1px solid #405174;background:#0c1428;color:white}
-button{background:#16b9a6;color:#061521;font-weight:bold;border:0;cursor:pointer}
-video{width:100%;max-height:400px;background:#000;border-radius:10px;margin-top:12px}
-label{display:block;margin-top:14px;color:#c6d1e8}
-.note{color:#aebbd3;font-size:14px;line-height:1.7}
+h1{color:#35e0c5}
+.card{background:#15213a;padding:16px;border-radius:14px;margin:15px 0}
+input,button,select{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #405174;background:#0b1428;color:white}
+button{background:#20c5ad;color:#061521;font-weight:bold}
+video{width:100%;background:black;border-radius:10px;margin-top:10px}
+label{display:block;margin-top:12px;color:#c8d5ee}
+.timeline{height:12px;background:#33415d;border-radius:10px;margin:12px 0}
+.note{color:#b5c3dc;font-size:13px;line-height:1.7}
 </style>
 </head>
 <body>
 <main>
-<header>
-<h1>TrendLab AI</h1>
-<p>آپ کا اپنا آن لائن ویڈیو ایڈیٹر</p>
-</header>
+<h1>🎬 TrendLab AI Editor</h1>
+<p>آپ کا اپنا ویڈیو ایڈیٹر</p>
 
 <section class="card">
-<h2>🎬 ویڈیو اپلوڈ کریں</h2>
+<h2>1۔ ویڈیو اپلوڈ کریں</h2>
 <input type="file" id="file" accept="video/*">
-<video id="video" controls></video>
+<video id="video" controls playsinline></video>
+<div class="timeline"></div>
+<p id="duration" class="note">ویڈیو کا انتظار ہے</p>
 
-<label>ویڈیو شروع ہونے کا وقت (سیکنڈ)</label>
+<label>ویڈیو شروع ہونے کا وقت</label>
 <input id="start" type="number" min="0" value="0">
 
-<label>ویڈیو ختم ہونے کا وقت (سیکنڈ)</label>
+<label>ویڈیو ختم ہونے کا وقت</label>
 <input id="end" type="number" min="1" value="10">
-
-<label>ویڈیو پر اپنا ٹیکسٹ لکھیں</label>
-<input id="caption" placeholder="اپنا عنوان لکھیں">
-
-<button id="export">ویڈیو تیار کریں</button>
-<p id="status" class="note">پہلے اپنی ویڈیو اپلوڈ کریں۔</p>
-<a id="download" style="color:#39ddc5"></a>
 </section>
 
 <section class="card">
-<h2>🤖 AI Creator Assistant</h2>
-<p class="note">یہ ابتدائی ڈیمو ہے۔ حقیقی AI اسسٹنٹ بعد میں محفوظ AI سروس سے جوڑا جائے گا۔</p>
-<input id="topic" placeholder="اپنی ویڈیو کا موضوع لکھیں">
-<button id="idea">آئیڈیا بنائیں</button>
-<p id="result"></p>
+<h2>2۔ ٹیکسٹ شامل کریں</h2>
+<input id="caption" placeholder="ویڈیو پر اپنا ٹیکسٹ لکھیں">
+</section>
+
+<section class="card">
+<h2>3۔ میوزک شامل کریں</h2>
+<input type="file" id="music" accept="audio/*">
+<p class="note">اپنی پسند کا آڈیو فائل منتخب کریں۔</p>
+<label>میوزک کی آواز</label>
+<input id="volume" type="range" min="0" max="1" step="0.1" value="0.5">
+</section>
+
+<section class="card">
+<h2>4۔ رفتار تبدیل کریں</h2>
+<select id="speed">
+<option value="0.5">آدھی رفتار (Slow Motion)</option>
+<option value="1" selected>عام رفتار</option>
+<option value="1.5">ڈیڑھ گنا تیز</option>
+<option value="2">دو گنا تیز</option>
+</select>
+
+<h2>5۔ فلٹر منتخب کریں</h2>
+<select id="filter">
+<option value="none">اصل ویڈیو</option>
+<option value="grayscale(1)">Black & White</option>
+<option value="sepia(1)">Vintage</option>
+<option value="contrast(1.4)">High Contrast</option>
+<option value="brightness(1.3)">Bright</option>
+<option value="saturate(1.8)">Color Boost</option>
+</select>
+</section>
+
+<section class="card">
+<h2>6۔ ویڈیو تیار کریں</h2>
+<button id="export">ویڈیو ایکسپورٹ کریں</button>
+<p id="status" class="note">پہلے ویڈیو اپلوڈ کریں۔</p>
+<a id="download"></a>
 </section>
 </main>
 
 <script>
-const file=document.getElementById('file');
-const video=document.getElementById('video');
-const statusBox=document.getElementById('status');
-let videoURL='';
+const $=id=>document.getElementById(id);
+const video=$('video');
+let videoURL='',musicURL='';
 
-file.onchange=()=>{
- const f=file.files[0];
+$('file').onchange=()=>{
+ const f=$('file').files[0];
  if(!f)return;
  if(videoURL)URL.revokeObjectURL(videoURL);
  videoURL=URL.createObjectURL(f);
  video.src=videoURL;
- statusBox.textContent='ویڈیو اپلوڈ ہوگئی۔';
+ video.onloadedmetadata=()=>{
+  $('end').value=Math.floor(video.duration);
+  $('duration').textContent='ویڈیو کی لمبائی: '+video.duration.toFixed(1)+' سیکنڈ';
+  $('status').textContent='ویڈیو اپلوڈ ہوگئی۔';
+ };
 };
 
-document.getElementById('idea').onclick=()=>{
- const topic=document.getElementById('topic').value.trim();
- document.getElementById('result').textContent=topic?
- 'موضوع: '+topic+' — تعارف، تین اہم نکات اور اختتام پر مشتمل ویڈیو بنائیں۔':
- 'پہلے موضوع لکھیں۔';
+$('music').onchange=()=>{
+ const f=$('music').files[0];
+ if(!f)return;
+ if(musicURL)URL.revokeObjectURL(musicURL);
+ musicURL=URL.createObjectURL(f);
 };
 
-document.getElementById('export').onclick=async()=>{
- if(!video.src){statusBox.textContent='پہلے ویڈیو اپلوڈ کریں۔';return;}
- if(!window.MediaRecorder){statusBox.textContent='یہ براؤزر ویڈیو ایکسپورٹ سپورٹ نہیں کرتا۔';return;}
- const start=Math.max(0,Number(document.getElementById('start').value)||0);
- const end=Number(document.getElementById('end').value)||0;
- if(end<=start){statusBox.textContent='اختتامی وقت، شروع کے وقت سے زیادہ ہونا چاہیے۔';return;}
- if(end>video.duration){statusBox.textContent='اختتامی وقت ویڈیو کی لمبائی سے زیادہ ہے۔';return;}
+$('export').onclick=async()=>{
+ if(!videoURL){$('status').textContent='پہلے ویڈیو اپلوڈ کریں۔';return;}
+ if(!window.MediaRecorder){$('status').textContent='آپ کا براؤزر ایکسپورٹ سپورٹ نہیں کرتا۔';return;}
+
+ const start=Math.max(0,Number($('start').value)||0);
+ const end=Number($('end').value)||0;
+ if(end<=start||end>video.duration){
+  $('status').textContent='شروع اور ختم ہونے کا وقت درست کریں۔';return;
+ }
 
  const canvas=document.createElement('canvas');
  canvas.width=video.videoWidth||640;
  canvas.height=video.videoHeight||360;
  const ctx=canvas.getContext('2d');
- const stream=canvas.captureStream(25);
+ const canvasStream=canvas.captureStream(30);
+ let audioContext=null, musicAudio=null, musicSource=null;
+ let audioDestination=null;
+
+ try{
+  audioContext=new AudioContext();
+  audioDestination=audioContext.createMediaStreamDestination();
+
+  const originalStream=video.captureStream();
+  const originalAudio=originalStream.getAudioTracks();
+  originalAudio.forEach(t=>audioDestination.stream.addTrack(t));
+
+  if(musicURL){
+   musicAudio=new Audio(musicURL);
+   musicAudio.loop=true;
+   musicAudio.volume=Number($('volume').value);
+   musicSource=audioContext.createMediaElementSource(musicAudio);
+   const gain=audioContext.createGain();
+   gain.gain.value=Number($('volume').value);
+   musicSource.connect(gain);
+   gain.connect(audioDestination);
+  }
+ }catch(e){}
+
+ const tracks=[...canvasStream.getVideoTracks()];
+ if(audioDestination){
+  tracks.push(...audioDestination.stream.getAudioTracks());
+ }
+ const combined=new MediaStream(tracks);
+ let recorder;
+ try{
+  recorder=new MediaRecorder(combined,{mimeType:'video/webm'});
+ }catch(e){
+  recorder=new MediaRecorder(combined);
+ }
  const chunks=[];
- const recorder=new MediaRecorder(stream);
  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+
  recorder.onstop=()=>{
-  const blob=new Blob(chunks,{type:'video/webm'});
+  const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});
   const url=URL.createObjectURL(blob);
-  const link=document.getElementById('download');
-  link.href=url;
-  link.download='trendlab-video.webm';
-  link.textContent='تیار ویڈیو ڈاؤن لوڈ کریں';
-  statusBox.textContent='ویڈیو تیار ہوگئی!';
+  $('download').href=url;
+  $('download').download='trendlab-video.webm';
+  $('download').textContent='⬇ تیار ویڈیو ڈاؤن لوڈ کریں';
+  $('status').textContent='ویڈیو تیار ہوگئی!';
+  if(musicAudio)musicAudio.pause();
+  if(audioContext)audioContext.close();
  };
- video.pause();
- video.currentTime=start;
- await new Promise(resolve=>video.onseeked=resolve);
+
  const draw=()=>{
+  ctx.filter=$('filter').value;
   ctx.drawImage(video,0,0,canvas.width,canvas.height);
-  const caption=document.getElementById('caption').value;
+  ctx.filter='none';
+  const caption=$('caption').value.trim();
   if(caption){
-   ctx.font='bold 32px Arial';
+   ctx.font='bold 36px Arial';
    ctx.textAlign='center';
+   ctx.direction='rtl';
+   ctx.lineWidth=4;
+   ctx.strokeStyle='black';
    ctx.fillStyle='white';
+   ctx.strokeText(caption,canvas.width/2,canvas.height-35);
    ctx.fillText(caption,canvas.width/2,canvas.height-35);
   }
  };
- let stopped=false;
- const stop=()=>{
-  if(stopped)return;
-  stopped=true;
-  clearInterval(timer);
-  video.pause();
-  recorder.stop();
-  stream.getTracks().forEach(t=>t.stop());
- };
+
+ video.pause();
+ video.currentTime=start;
+ await new Promise(resolve=>video.onseeked=resolve);
+
+ video.playbackRate=Number($('speed').value);
  recorder.start();
  draw();
- const timer=setInterval(()=>{
-  if(video.currentTime>=end){stop();return;}
+
+ if(musicAudio){
+  musicAudio.currentTime=0;
+  musicAudio.play().catch(()=>{});
+ }
+
+ $('status').textContent='ویڈیو بن رہی ہے، انتظار کریں...';
+
+ let timer=setInterval(()=>{
   draw();
- },40);
- video.ontimeupdate=()=>{if(video.currentTime>=end)stop();};
- video.play().catch(()=>stop());
- statusBox.textContent='ویڈیو تیار ہو رہی ہے، انتظار کریں...';
+  if(video.currentTime>=end){
+   clearInterval(timer);
+   video.pause();
+   recorder.stop();
+   canvasStream.getTracks().forEach(t=>t.stop());
+  }
+ },33);
+
+ video.onended=()=>{
+  clearInterval(timer);
+  if(recorder.state==='recording')recorder.stop();
+ };
+ video.play().catch(()=>{
+  clearInterval(timer);
+  if(recorder.state==='recording')recorder.stop();
+ });
 };
 </script>
 </body>
