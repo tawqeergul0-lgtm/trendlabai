@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrendLab AI — Creator Studio</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#18223d;--line:#263454;--txt:#eef3ff;--muted:#9eaccb;--a:#8b7cff;--b:#32d6c5;--pink:#ff79b8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 0%,#22204d 0,transparent 34%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1020eF;backdrop-filter:blur(12px);z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#081020;font-weight:900}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.navbtn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:650}button.primary{background:linear-gradient(100deg,var(--a),#5e9cff);border:0;color:white}button:hover,.navbtn:hover{filter:brightness(1.15)}
+main{max-width:1150px;margin:34px auto;padding:0 20px}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:stretch}.card{background:linear-gradient(145deg,#151f39,#10182c);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 15px 40px #0002}
+.eyebrow{color:var(--b);font-size:13px;font-weight:800;letter-spacing:.5px}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin:12px 0}.grad{background:linear-gradient(90deg,#b2a8ff,#52e4d2);-webkit-background-clip:text;color:transparent}.muted{color:var(--muted);line-height:1.8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.stat{background:#ffffff08;border:1px solid var(--line);padding:13px;border-radius:15px}.stat b{display:block;font-size:23px}.stat small{color:var(--muted)}
+.section{margin-top:25px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 13px}.sectionhead h2{font-size:21px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.emoji{font-size:25px}.feature h3{margin:9px 0 5px}.feature p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:14px;color:#c9d4ed}.field input,.field textarea,.field select{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:#0b1326;color:var(--txt);font:inherit}.field textarea{min-height:100px;resize:vertical}.output{white-space:pre-wrap;line-height:1.8;color:#e6edff;background:#0b1326;border:1px solid var(--line);border-radius:14px;padding:16px;min-height:220px}.pill{display:inline-block;border:1px solid #3a4970;border-radius:999px;padding:5px 10px;color:#c9c2ff;font-size:12px;margin:3px}
+footer{text-align:center;color:var(--muted);padding:35px 15px;font-size:13px}.notice{border:1px solid #655b32;background:#332b164d;color:#f3d995;padding:12px 15px;border-radius:13px;font-size:13px;line-height:1.7;margin-top:16px}
+@media(max-width:760px){header{align-items:flex-start;gap:12px;flex-direction:column}.hero,.workspace{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}main{margin-top:20px}.card{padding:18px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">T</div><span>TrendLab <span class="grad">AI</span></span></div>
+<nav><button class="navbtn" onclick="go('home')">ہوم</button><button class="navbtn" onclick="go('studio')">Creator Studio</button><button class="navbtn" onclick="go('plans')">Plans</button></nav></header>
+<main>
+<section id="home">
+<div class="hero">
+<div class="card"><div class="eyebrow">AI CREATOR WORKSPACE</div><h1>اپنے اگلے ویڈیو آئیڈیا کو<br><span class="grad">ٹرینڈ میں بدلیں</span></h1><p class="muted">ویڈیو آئیڈیاز، catchy titles، اسکرپٹ آؤٹ لائن اور content planning — سب ایک جگہ۔ اپنے چینل کے لیے اگلا قدم یہاں سے شروع کریں۔</p><button class="primary" onclick="go('studio')">Creator Studio کھولیں ←</button>
+<div class="stats"><div class="stat"><b>01</b><small>Idea Research</small></div><div class="stat"><b>02</b><small>Title Lab</small></div><div class="stat"><b>03</b><small>Script Plan</small></div></div></div>
+<div class="card"><div class="eyebrow">QUICK START</div><h2>آج کیا بنانا ہے؟</h2><p class="muted">اپنا موضوع لکھیں اور ڈیمو ٹول سے ویڈیو کا آئیڈیا اور اسکرپٹ پلان بنائیں۔</p><div class="pill">YouTube</div><div class="pill">Shorts</div><div class="pill">Reels</div><div class="pill">TikTok</div><div class="notice">یہ ابتدائی ڈیمو ہے۔ نتائج نمونہ جاتی ہیں؛ حقیقی AI research اور live trends کے لیے backend/API جوڑنا ہوگا۔</div></div></div>
+<div class="section"><div class="sectionhead"><h2>آپ کے Creator Tools</h2></div><div class="grid">
+<div class="feature"><div class="emoji">🔎</div><h3>Trend Finder</h3><p>اپنے niche کے موضوعات اور ویڈیو زاویے تلاش کرنے کا ورک فلو۔</p></div>
+<div class="feature"><div class="emoji">💡</div><h3>Idea Generator</h3><p>ایک موضوع سے کئی ویڈیو آئیڈیاز اور hooks تیار کریں۔</p></div>
+<div class="feature"><div class="emoji">✍️</div><h3>Script Planner</h3><p>Intro، اہم نکات، CTA اور ویڈیو کا خاکہ بنائیں۔</p></div></div></div></section>
+<section id="studio" class="section" style="display:none"><div class="sectionhead"><h2>Creator Studio</h2><span class="pill">DEMO MODE</span></div><div class="workspace">
+<div class="card"><h3>اپنی ویڈیو کی تفصیل دیں</h3><div class="field"><label>ویڈیو کا موضوع</label><input id="topic" placeholder="مثلاً موبائل سے ویڈیو ایڈیٹنگ"></div><div class="field"><label>پلیٹ فارم</label><select id="platform"><option>YouTube</option><option>YouTube Shorts</option><option>Instagram Reels</option><option>TikTok</option></select></div><div class="field"><label>زبان</label><select id="lang"><option>اردو</option><option>Hindi</option><option>English</option></select></div><div class="field"><label>ویڈیو کی قسم</label><select id="kind"><option>تعلیمی</option><option>تفریحی</option><option>ریویو</option><option>ٹپس اور ٹرکس</option></select></div><button class="primary" style="width:100%" onclick="generate()">آئیڈیا اور اسکرپٹ بنائیں ✨</button></div>
+<div class="card"><h3>آپ کا نتیجہ</h3><div id="result" class="output">آپ کا تیار کردہ آئیڈیا یہاں نظر آئے گا۔</div><button onclick="copyResult()" style="margin-top:10px">نتیجہ کاپی کریں</button></div></div></section>
+<section id="plans" class="section" style="display:none"><div class="sectionhead"><h2>سبسکرپشن پلانز</h2><span class="pill">نمونہ قیمتیں</span></div><div class="grid">
+<div class="feature"><h3>Free</h3><h2>$0</h2><p>ابتدائی استعمال اور ٹیسٹنگ۔</p></div><div class="feature"><h3>Pro</h3><h2>$19 / ماہ</h2><p>زیادہ content planning اور creator tools۔</p></div><div class="feature"><h3>Agency</h3><h2>$49 / ماہ</h2><p>ٹیم ورک فلو اور متعدد پروجیکٹس۔</p></div></div><div class="notice">یہ صرف ڈیمو پلانز ہیں، حقیقی قیمتیں یا ادائیگیاں فعال نہیں۔ ادائیگی کا نظام قانونی اہلیت، اکاؤنٹ کی اجازت اور محفوظ payment provider کے بعد ہی شامل کیا جائے گا۔ کسی دوست کا ذاتی UPI نمبر یہاں ادائیگی وصول کرنے کے لیے فعال نہیں کیا گیا۔</div></section>
+</main><footer>© 2026 TrendLab AI · Creator Studio Prototype</footer>
+<script>
+function go(id){['home','studio','plans'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');window.scrollTo({top:0,behavior:'smooth'})}
+function generate(){let t=document.getElementById('topic').value.trim();if(!t){alert('پہلے ویڈیو کا موضوع لکھیں۔');return}let p=document.getElementById('platform').value,l=document.getElementById('lang').value,k=document.getElementById('kind').value;
+let s=`ویڈیو موضوع: ${t}\\nپلیٹ فارم: ${p}\\nزبان: ${l}\\nقسم: ${k}\\n\\n3 ممکنہ ویڈیو آئیڈیاز:\\n1. ${t} — شروع کرنے والوں کے لیے مکمل گائیڈ\\n2. ${t} میں ہونے والی 5 عام غلطیاں\\n3. ${t} کے بہترین طریقے: قدم بہ قدم\\n\\nتجویز کردہ ٹائٹل:\\n${t} سیکھیں آسان طریقے سے | مکمل گائیڈ\\n\\nابتدائی Hook:\\n“کیا آپ بھی ${t} سیکھنا چاہتے ہیں؟ آج میں آپ کو آسان طریقے سے سمجھاؤں گا!”\\n\\nاسکرپٹ آؤٹ لائن:\\n1. 0:00–0:15 تعارف اور مسئلہ\\n2. 0:15–0:45 آج کی ویڈیو میں کیا سیکھیں گے\\n3. 0:45–آخر اہم نکات اور مثالیں\\n4. اختتام: ناظرین سے سوال اور subscribe کی دعوت\\n\\nنوٹ: یہ مقامی ڈیمو ٹیمپلیٹ ہے، live trend research یا AI-generated تصدیق شدہ معلومات نہیں۔`;
+document.getElementById('result').textContent=s}
+function copyResult(){let s=document.getElementById('result').textContent;navigator.clipboard?.writeText(s).then(()=>alert('کاپی ہوگیا!')).catch(()=>alert('متن منتخب کرکے کاپی کریں۔'))}
+</script></body></html>
